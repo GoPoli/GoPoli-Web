@@ -34,12 +34,15 @@ export function validateColor(value: string): string | null {
 export function validatePlate(value: string): string | null {
   const v = value.trim().toUpperCase();
   if (v.length === 0) return "La placa es obligatoria";
-  if (v.length < 5 || v.length > 8) return "Entre 5 y 8 caracteres alfanuméricos";
+  if (v.length < 5 || v.length > 8)
+    return "Entre 5 y 8 caracteres alfanuméricos";
   if (!PLATE_RE.test(v)) return "Solo letras y números";
   return null;
 }
 
-export function validateVehicle(fields: Record<VehicleField, string>): VehicleFieldErrors {
+export function validateVehicle(
+  fields: Record<VehicleField, string>,
+): VehicleFieldErrors {
   const errors: VehicleFieldErrors = {};
   const brand = validateBrand(fields.brand);
   const model = validateModel(fields.model);

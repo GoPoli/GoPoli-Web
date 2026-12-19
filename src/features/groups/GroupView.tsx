@@ -27,10 +27,14 @@ type GroupAction = "cancel" | "start" | "finish" | "leave";
 
 const AUTO_REFRESH_MS = 5000;
 
-const CONFIRM_COPY: Record<GroupAction, { title: string; message: string; label: string; danger?: boolean }> = {
+const CONFIRM_COPY: Record<
+  GroupAction,
+  { title: string; message: string; label: string; danger?: boolean }
+> = {
   cancel: {
     title: "Cancelar grupo",
-    message: "¿Estás seguro que deseas cancelar el grupo? Esta acción no se puede deshacer.",
+    message:
+      "¿Estás seguro que deseas cancelar el grupo? Esta acción no se puede deshacer.",
     label: "Sí, cancelar",
     danger: true,
   },
@@ -69,7 +73,9 @@ async function loadMembers(tripId: number): Promise<TripMember[]> {
 
 function membersErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return "Error de conexión";
-  return error.message.length > 200 ? `No se pudo cargar el grupo (${error.status})` : error.message;
+  return error.message.length > 200
+    ? `No se pudo cargar el grupo (${error.status})`
+    : error.message;
 }
 
 export function GroupView({ tripId }: GroupViewProps) {
@@ -116,7 +122,9 @@ export function GroupView({ tripId }: GroupViewProps) {
     return () => window.clearInterval(timer);
   }, [query]);
 
-  const isCreator = members.some((m) => m.userId === sessionUserId && m.groupRole === GROUP_ROLE_CREATOR);
+  const isCreator = members.some(
+    (m) => m.userId === sessionUserId && m.groupRole === GROUP_ROLE_CREATOR,
+  );
 
   async function runAction() {
     if (!confirm) return;
@@ -149,10 +157,14 @@ export function GroupView({ tripId }: GroupViewProps) {
     <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col">
       <div className="flex items-center justify-between gap-3 border-b border-[var(--gopoli-mist)] px-4 py-3 md:px-6">
         <div>
-          <h1 className="text-lg font-semibold text-[var(--gopoli-pine)]">Mi grupo</h1>
+          <h1 className="text-lg font-semibold text-[var(--gopoli-pine)]">
+            Mi grupo
+          </h1>
           <p className="text-xs text-[var(--gopoli-text-muted)]">
             Servicio #{tripId}
-            {tripStatus === TRIP_STATUS_IN_PROGRESS ? " · En viaje" : " · Activo"}
+            {tripStatus === TRIP_STATUS_IN_PROGRESS
+              ? " · En viaje"
+              : " · Activo"}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -175,7 +187,11 @@ export function GroupView({ tripId }: GroupViewProps) {
           role="status"
         >
           {toast}
-          <button type="button" className="ml-2 underline" onClick={() => setToast(null)}>
+          <button
+            type="button"
+            className="ml-2 underline"
+            onClick={() => setToast(null)}
+          >
             Cerrar
           </button>
         </div>
@@ -186,7 +202,10 @@ export function GroupView({ tripId }: GroupViewProps) {
           <Spinner label="Cargando grupo…" />
         </div>
       ) : membersError ? (
-        <EmptyState title={membersError} action={<Button onClick={() => void reload()}>Reintentar</Button>} />
+        <EmptyState
+          title={membersError}
+          action={<Button onClick={() => void reload()}>Reintentar</Button>}
+        />
       ) : (
         <>
           <div className="flex-1 overflow-y-auto p-4 md:p-6">
@@ -224,7 +243,9 @@ export function GroupView({ tripId }: GroupViewProps) {
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <p className="truncate font-semibold">{m.userName ?? "Usuario"}</p>
+                            <p className="truncate font-semibold">
+                              {m.userName ?? "Usuario"}
+                            </p>
                             {isMe ? (
                               <span className="rounded-md bg-[var(--gopoli-signal)] px-2 py-0.5 text-[11px] font-semibold text-[var(--gopoli-accent)]">
                                 Tú
@@ -234,7 +255,9 @@ export function GroupView({ tripId }: GroupViewProps) {
                           <p
                             className={[
                               "text-xs",
-                              memberIsCreator ? "text-[var(--gopoli-secondary)]" : "text-[var(--gopoli-text-muted)]",
+                              memberIsCreator
+                                ? "text-[var(--gopoli-secondary)]"
+                                : "text-[var(--gopoli-text-muted)]",
                             ].join(" ")}
                           >
                             {memberLabel(m, memberIsCreator)}
@@ -254,9 +277,15 @@ export function GroupView({ tripId }: GroupViewProps) {
                 <Button
                   fullWidth
                   size="lg"
-                  onClick={() => setConfirm(tripStatus === TRIP_STATUS_ACTIVE ? "start" : "finish")}
+                  onClick={() =>
+                    setConfirm(
+                      tripStatus === TRIP_STATUS_ACTIVE ? "start" : "finish",
+                    )
+                  }
                 >
-                  {tripStatus === TRIP_STATUS_ACTIVE ? "Iniciar viaje" : "Finalizar viaje"}
+                  {tripStatus === TRIP_STATUS_ACTIVE
+                    ? "Iniciar viaje"
+                    : "Finalizar viaje"}
                 </Button>
                 {tripStatus === TRIP_STATUS_ACTIVE ? (
                   <Button

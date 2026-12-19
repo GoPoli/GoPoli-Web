@@ -39,7 +39,11 @@ function defaultMessage(status: number): string {
   }
 }
 
-export function errorFromResponse(status: number, body: string, fallback?: string): ApiError {
+export function errorFromResponse(
+  status: number,
+  body: string,
+  fallback?: string,
+): ApiError {
   const text = body.trim();
   if (!text) {
     return new ApiError(fallback ?? defaultMessage(status), status);

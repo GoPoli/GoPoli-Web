@@ -1,5 +1,12 @@
 import { apiRequest, apiRequestOrNull } from "@/lib/api/client";
-import { asRecords, isRecord, toInt, toOptionalText, toText, type JsonRecord } from "@/lib/parse";
+import {
+  asRecords,
+  isRecord,
+  toInt,
+  toOptionalText,
+  toText,
+  type JsonRecord,
+} from "@/lib/parse";
 import type { CreateTripPayload, Trip, TripMember } from "./types";
 
 function parseTrip(raw: unknown): Trip | null {
@@ -56,7 +63,10 @@ function requireTrip(raw: unknown): Trip {
   return trip;
 }
 
-export async function createTrip(payload: CreateTripPayload, signal?: AbortSignal): Promise<Trip> {
+export async function createTrip(
+  payload: CreateTripPayload,
+  signal?: AbortSignal,
+): Promise<Trip> {
   const json = await apiRequest("/trips", {
     method: "POST",
     body: payload,
@@ -67,13 +77,19 @@ export async function createTrip(payload: CreateTripPayload, signal?: AbortSigna
 }
 
 export async function fetchActiveTrips(signal?: AbortSignal): Promise<Trip[]> {
-  const json = await apiRequest("/trips/active", { signal, fallbackError: "Error al listar servicios" });
+  const json = await apiRequest("/trips/active", {
+    signal,
+    fallbackError: "Error al listar servicios",
+  });
   return asRecords(json)
     .map(parseTrip)
     .filter((trip): trip is Trip => trip != null);
 }
 
-export async function joinTrip(tripId: number, signal?: AbortSignal): Promise<string> {
+export async function joinTrip(
+  tripId: number,
+  signal?: AbortSignal,
+): Promise<string> {
   const message = await apiRequest<string>(`/trips/${tripId}/join`, {
     method: "POST",
     signal,
@@ -82,19 +98,35 @@ export async function joinTrip(tripId: number, signal?: AbortSignal): Promise<st
   return message || "Te uniste al grupo exitosamente";
 }
 
-export async function fetchTrip(tripId: number, signal?: AbortSignal): Promise<Trip | null> {
-  const json = await apiRequestOrNull(`/trips/${tripId}`, { signal, fallbackError: "Error al cargar servicio" });
+export async function fetchTrip(
+  tripId: number,
+  signal?: AbortSignal,
+): Promise<Trip | null> {
+  const json = await apiRequestOrNull(`/trips/${tripId}`, {
+    signal,
+    fallbackError: "Error al cargar servicio",
+  });
   return json == null ? null : parseTrip(json);
 }
 
-export async function fetchTripMembers(tripId: number, signal?: AbortSignal): Promise<TripMember[]> {
-  const json = await apiRequest(`/trips/${tripId}/members`, { signal, fallbackError: "Error al traer miembros" });
+export async function fetchTripMembers(
+  tripId: number,
+  signal?: AbortSignal,
+): Promise<TripMember[]> {
+  const json = await apiRequest(`/trips/${tripId}/members`, {
+    signal,
+    fallbackError: "Error al traer miembros",
+  });
   return asRecords(json)
     .map(parseMember)
     .filter((member): member is TripMember => member != null);
 }
 
-async function changeTripStatus(tripId: number, action: string, fallback: string): Promise<string> {
+async function changeTripStatus(
+  tripId: number,
+  action: string,
+  fallback: string,
+): Promise<string> {
   const message = await apiRequest<string>(`/trips/${tripId}/${action}`, {
     method: "PUT",
     fallbackError: fallback,
@@ -114,32 +146,56 @@ export function finishTrip(tripId: number): Promise<string> {
   return changeTripStatus(tripId, "finish", "Viaje finalizado");
 }
 
-export async function leaveTrip(tripId: number, userId: number): Promise<string> {
-  const message = await apiRequest<string>(`/trips/${tripId}/members/${userId}`, {
-    method: "DELETE",
-    fallbackError: "Error al salir",
-  });
+export async function leaveTrip(
+  tripId: number,
+  userId: number,
+): Promise<string> {
+  const message = await apiRequest<string>(
+    `/trips/${tripId}/members/${userId}`,
+    {
+      method: "DELETE",
+      fallbackError: "Error al salir",
+    },
+  );
   return message || "Saliste del grupo";
 }
 
-async function fetchUserTrip(userId: number, kind: string, signal?: AbortSignal): Promise<Trip | null> {
-  const json = await apiRequestOrNull(`/users/${userId}/trips/${kind}`, { signal });
+async function fetchUserTrip(
+  userId: number,
+  kind: string,
+  signal?: AbortSignal,
+): Promise<Trip | null> {
+  const json = await apiRequestOrNull(`/users/${userId}/trips/${kind}`, {
+    signal,
+  });
   return json == null ? null : parseTrip(json);
 }
 
-export function fetchCreatedActiveTrip(userId: number, signal?: AbortSignal): Promise<Trip | null> {
+export function fetchCreatedActiveTrip(
+  userId: number,
+  signal?: AbortSignal,
+): Promise<Trip | null> {
   return fetchUserTrip(userId, "active", signal);
 }
 
-export function fetchJoinedActiveTrip(userId: number, signal?: AbortSignal): Promise<Trip | null> {
+export function fetchJoinedActiveTrip(
+  userId: number,
+  signal?: AbortSignal,
+): Promise<Trip | null> {
   return fetchUserTrip(userId, "member", signal);
 }
 
-export function fetchTripInProgress(userId: number, signal?: AbortSignal): Promise<Trip | null> {
+export function fetchTripInProgress(
+  userId: number,
+  signal?: AbortSignal,
+): Promise<Trip | null> {
   return fetchUserTrip(userId, "in-progress", signal);
 }
 
-export async function fetchActiveTripId(userId: number, signal?: AbortSignal): Promise<number | null> {
+export async function fetchActiveTripId(
+  userId: number,
+  signal?: AbortSignal,
+): Promise<number | null> {
   const asCreator = await fetchCreatedActiveTrip(userId, signal);
   if (asCreator) return asCreator.id;
   const asMember = await fetchJoinedActiveTrip(userId, signal);

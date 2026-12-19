@@ -83,7 +83,8 @@ export function GoPoliMap({
           onReady?.();
         }
       } catch (err) {
-        const message = err instanceof Error ? err.message : "leaflet-init-failed";
+        const message =
+          err instanceof Error ? err.message : "leaflet-init-failed";
         if (!cancelled) setError(message);
       }
     })();

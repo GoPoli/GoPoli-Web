@@ -4,7 +4,12 @@ type IconProps = SVGProps<SVGSVGElement> & {
   title?: string;
 };
 
-function IconBase({ title, children, className = "size-5", ...rest }: IconProps) {
+function IconBase({
+  title,
+  children,
+  className = "size-5",
+  ...rest
+}: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"

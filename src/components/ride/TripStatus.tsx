@@ -168,7 +168,9 @@ export function TripSheetSummary({
           </span>
         ) : null}
         {capacityLabel ? (
-          <span className="text-[var(--gopoli-text-muted)]">{capacityLabel}</span>
+          <span className="text-[var(--gopoli-text-muted)]">
+            {capacityLabel}
+          </span>
         ) : null}
         {timeLabel ? (
           <span className="tabular-nums text-[var(--gopoli-secondary)]">

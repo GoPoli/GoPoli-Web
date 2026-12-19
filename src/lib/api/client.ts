@@ -36,7 +36,10 @@ function parseBody(text: string): unknown {
   }
 }
 
-export async function apiRequest<T = unknown>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function apiRequest<T = unknown>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
   const {
     method = "GET",
     body,
@@ -76,7 +79,10 @@ export async function apiRequest<T = unknown>(path: string, options: RequestOpti
   }
 }
 
-export async function apiRequestOrNull<T = unknown>(path: string, options: RequestOptions = {}): Promise<T | null> {
+export async function apiRequestOrNull<T = unknown>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T | null> {
   try {
     return await apiRequest<T>(path, options);
   } catch (error) {

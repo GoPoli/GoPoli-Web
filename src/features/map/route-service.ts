@@ -8,7 +8,10 @@ type OsrmResponse = {
 };
 
 // Ruta en auto con el servicio público de OSRM; si no responde, se usa la línea recta.
-export async function routeBetween(origin: LatLngLiteral, destination: LatLngLiteral): Promise<LatLngLiteral[]> {
+export async function routeBetween(
+  origin: LatLngLiteral,
+  destination: LatLngLiteral,
+): Promise<LatLngLiteral[]> {
   const url =
     `${OSRM_URL}/${origin.lng},${origin.lat};${destination.lng},${destination.lat}` +
     `?overview=full&geometries=geojson`;

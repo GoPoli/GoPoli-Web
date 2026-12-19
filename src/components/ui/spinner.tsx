@@ -67,7 +67,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <p className="text-base text-[var(--gopoli-text-muted,#757575)]">{title}</p>
+      <p className="text-base text-[var(--gopoli-text-muted,#757575)]">
+        {title}
+      </p>
       {description ? (
         <p className="mt-2 text-sm text-[var(--gopoli-text-muted,#757575)]">
           {description}

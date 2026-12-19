@@ -52,7 +52,10 @@ describe("confirmationError", () => {
   });
 
   it("rejects mismatched confirmation", () => {
-    assert.equal(confirmationError("password1", "password2"), "Las contraseñas no coinciden");
+    assert.equal(
+      confirmationError("password1", "password2"),
+      "Las contraseñas no coinciden",
+    );
   });
 
   it("accepts matching confirmation", () => {
@@ -67,8 +70,14 @@ describe("nameError", () => {
   });
 
   it("rejects names that are too short or have digits", () => {
-    assert.equal(nameError("A"), "Solo letras y espacios (entre 3 y 120 caracteres)");
-    assert.equal(nameError("Ana2"), "Solo letras y espacios (entre 3 y 120 caracteres)");
+    assert.equal(
+      nameError("A"),
+      "Solo letras y espacios (entre 3 y 120 caracteres)",
+    );
+    assert.equal(
+      nameError("Ana2"),
+      "Solo letras y espacios (entre 3 y 120 caracteres)",
+    );
   });
 
   it("accepts valid names with accents", () => {
@@ -83,7 +92,10 @@ describe("phoneError", () => {
 
   it("rejects phones outside 8-14 digits", () => {
     assert.equal(phoneError("1234567"), "Entre 8 y 14 dígitos numéricos");
-    assert.equal(phoneError("123456789012345"), "Entre 8 y 14 dígitos numéricos");
+    assert.equal(
+      phoneError("123456789012345"),
+      "Entre 8 y 14 dígitos numéricos",
+    );
     assert.equal(phoneError("12345abc"), "Entre 8 y 14 dígitos numéricos");
   });
 

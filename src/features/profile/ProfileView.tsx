@@ -3,15 +3,31 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, ConfirmModal, ProfileAvatar, RatingBadge, Spinner } from "@/components/ui";
+import {
+  Button,
+  ConfirmModal,
+  ProfileAvatar,
+  RatingBadge,
+  Spinner,
+} from "@/components/ui";
 import { useAuth } from "@/features/auth";
 import { getSessionUser } from "@/features/auth/session";
 import type { User } from "@/features/auth/types";
 import { ApiError } from "@/lib/api/client";
-import { deactivateAccount, deleteAccount, fetchProfile, unregisterAsDriver } from "./api";
+import {
+  deactivateAccount,
+  deleteAccount,
+  fetchProfile,
+  unregisterAsDriver,
+} from "./api";
 import { userTypeLabel } from "./types";
 
-type ConfirmKind = null | "deactivate" | "delete-step-1" | "delete-step-2" | "stop-driving";
+type ConfirmKind =
+  | null
+  | "deactivate"
+  | "delete-step-1"
+  | "delete-step-2"
+  | "stop-driving";
 
 type Toast = { message: string; tone: "ok" | "err" };
 
@@ -29,7 +45,11 @@ export function ProfileView() {
     () =>
       fetchProfile()
         .then(setUser)
-        .catch((e: unknown) => setError(e instanceof ApiError ? e.message : "No se pudo cargar el perfil"))
+        .catch((e: unknown) =>
+          setError(
+            e instanceof ApiError ? e.message : "No se pudo cargar el perfil",
+          ),
+        )
         .finally(() => setLoading(false)),
     [],
   );
@@ -77,7 +97,9 @@ export function ProfileView() {
         await reload();
       }
     } catch (e) {
-      showToast(e instanceof ApiError ? e.message : "No se pudo completar la acción");
+      showToast(
+        e instanceof ApiError ? e.message : "No se pudo completar la acción",
+      );
       setConfirm(null);
     } finally {
       setBusy(false);
@@ -113,7 +135,9 @@ export function ProfileView() {
           role="status"
           className={[
             "mb-4 rounded-lg px-4 py-3 text-sm text-white",
-            toast.tone === "ok" ? "bg-[var(--gopoli-primary,#1B5E20)]" : "bg-red-700",
+            toast.tone === "ok"
+              ? "bg-[var(--gopoli-primary,#1B5E20)]"
+              : "bg-red-700",
           ].join(" ")}
         >
           {toast.message}
@@ -133,17 +157,29 @@ export function ProfileView() {
       <div className="flex flex-col items-center text-center">
         <ProfileAvatar photoBase64={photo} radius={50} />
         <h1 className="mt-3 text-xl font-bold">{name}</h1>
-        <p className="mt-1 text-sm text-[var(--gopoli-secondary,#2E7D32)]">{email.length === 0 ? "Sin correo" : email}</p>
-        {user?.phone ? <p className="mt-1 text-sm text-[var(--gopoli-text-muted,#757575)]">{user.phone}</p> : null}
+        <p className="mt-1 text-sm text-[var(--gopoli-secondary,#2E7D32)]">
+          {email.length === 0 ? "Sin correo" : email}
+        </p>
+        {user?.phone ? (
+          <p className="mt-1 text-sm text-[var(--gopoli-text-muted,#757575)]">
+            {user.phone}
+          </p>
+        ) : null}
         <div className="mt-3">
           <RatingBadge rating={rating} />
         </div>
         <span className="mt-2 rounded-full bg-[#F5F5F5] px-3 py-1 text-xs font-semibold text-[var(--gopoli-text-muted,#757575)]">
-          Rol: {user ? userTypeLabel(user) : sessionUser?.isDriver ? "Conductor" : "Pasajero"}
+          Rol:{" "}
+          {user
+            ? userTypeLabel(user)
+            : sessionUser?.isDriver
+              ? "Conductor"
+              : "Pasajero"}
         </span>
         {user?.vehicle ? (
           <p className="mt-2 text-xs text-[var(--gopoli-text-muted,#757575)]">
-            {user.vehicle.brand} {user.vehicle.model} · {user.vehicle.color} · {user.vehicle.plate}
+            {user.vehicle.brand} {user.vehicle.model} · {user.vehicle.color} ·{" "}
+            {user.vehicle.plate}
           </p>
         ) : null}
       </div>
@@ -154,16 +190,26 @@ export function ProfileView() {
             href="/profile/driver"
             className="flex items-center gap-3 rounded-xl bg-[#E8F5E9] px-4 py-4 text-[var(--gopoli-primary,#1B5E20)] transition hover:bg-[#C8E6C9]"
           >
-            <svg viewBox="0 0 24 24" className="size-6 shrink-0 fill-current" aria-hidden>
+            <svg
+              viewBox="0 0 24 24"
+              className="size-6 shrink-0 fill-current"
+              aria-hidden
+            >
               <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" />
             </svg>
-            <span className="flex-1 text-left font-semibold">¿Quieres ser parte nuestra?</span>
+            <span className="flex-1 text-left font-semibold">
+              ¿Quieres ser parte nuestra?
+            </span>
             <span aria-hidden className="text-lg font-light">
               ›
             </span>
           </Link>
         ) : (
-          <Button fullWidth className="!bg-[#5D4037] hover:!bg-[#4E342E]" onClick={() => setConfirm("stop-driving")}>
+          <Button
+            fullWidth
+            className="!bg-[#5D4037] hover:!bg-[#4E342E]"
+            onClick={() => setConfirm("stop-driving")}
+          >
             Dejar la Chamba
           </Button>
         )}
@@ -186,11 +232,19 @@ export function ProfileView() {
           Cerrar sesión
         </Button>
 
-        <Button fullWidth className="!bg-orange-500 hover:!bg-orange-600" onClick={() => setConfirm("deactivate")}>
+        <Button
+          fullWidth
+          className="!bg-orange-500 hover:!bg-orange-600"
+          onClick={() => setConfirm("deactivate")}
+        >
           Inhabilitar cuenta
         </Button>
 
-        <Button fullWidth variant="danger" onClick={() => setConfirm("delete-step-1")}>
+        <Button
+          fullWidth
+          variant="danger"
+          onClick={() => setConfirm("delete-step-1")}
+        >
           Eliminar cuenta
         </Button>
       </div>

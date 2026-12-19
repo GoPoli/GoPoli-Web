@@ -13,8 +13,7 @@ export function GoPoliMark({
 }: GoPoliMarkProps) {
   const stroke = tone === "inverse" ? "#FFFFFF" : "var(--gopoli-pine, #143528)";
   const origin = tone === "inverse" ? "#FFFFFF" : "var(--gopoli-pine, #143528)";
-  const dest =
-    tone === "inverse" ? "#FFFFFF" : "var(--gopoli-signal, #E6A317)";
+  const dest = tone === "inverse" ? "#FFFFFF" : "var(--gopoli-signal, #E6A317)";
 
   return (
     <svg
@@ -40,7 +39,12 @@ export function GoPoliMark({
         opacity={tone === "inverse" ? 0.95 : 1}
       />
       {tone === "inverse" ? (
-        <circle cx="25.5" cy="22.5" r="1.35" fill="var(--gopoli-signal, #E6A317)" />
+        <circle
+          cx="25.5"
+          cy="22.5"
+          r="1.35"
+          fill="var(--gopoli-signal, #E6A317)"
+        />
       ) : null}
     </svg>
   );
@@ -59,9 +63,7 @@ export function GoPoliWordmark({
     <span
       className={[
         "font-display font-medium tracking-[-0.03em] leading-none",
-        tone === "inverse"
-          ? "text-white"
-          : "text-[var(--gopoli-pine,#143528)]",
+        tone === "inverse" ? "text-white" : "text-[var(--gopoli-pine,#143528)]",
         className,
       ]
         .filter(Boolean)

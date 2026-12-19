@@ -88,7 +88,11 @@ function FieldChrome({
         ) : null}
       </div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-red-600">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="mt-1.5 text-sm text-red-600"
+        >
           {error}
         </p>
       ) : hint ? (

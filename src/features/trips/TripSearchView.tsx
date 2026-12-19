@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Card, EmptyState, Spinner, TripTypeBadge } from "@/components/ui";
+import {
+  Button,
+  Card,
+  EmptyState,
+  Spinner,
+  TripTypeBadge,
+} from "@/components/ui";
 import { getSessionUserId } from "@/features/auth/session";
 import { fetchActiveTrips, joinTrip } from "./api";
 import type { Trip } from "./types";
@@ -11,7 +17,11 @@ import { useUserTrips } from "./use-user-trips";
 
 export function TripSearchView() {
   const router = useRouter();
-  const { activeTripId, inProgressTripId, refresh: refreshUserTrips } = useUserTrips();
+  const {
+    activeTripId,
+    inProgressTripId,
+    refresh: refreshUserTrips,
+  } = useUserTrips();
 
   const [trips, setTrips] = useState<Trip[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +36,13 @@ export function TripSearchView() {
           setTrips(list);
           await refreshUserTrips();
         })
-        .catch((e: unknown) => setError(e instanceof Error ? e.message : "Error al cargar servicios activos"))
+        .catch((e: unknown) =>
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Error al cargar servicios activos",
+          ),
+        )
         .finally(() => setLoading(false)),
     [refreshUserTrips],
   );
@@ -65,15 +81,24 @@ export function TripSearchView() {
           className="flex items-center gap-2.5 bg-[var(--gopoli-secondary,#2E7D32)] px-4 py-3 text-sm font-semibold text-white"
         >
           <span aria-hidden>🗺</span>
-          <span className="flex-1">Viaje en curso — Ver ruta en el mapa (Inicio)</span>
+          <span className="flex-1">
+            Viaje en curso — Ver ruta en el mapa (Inicio)
+          </span>
           <span aria-hidden>↗</span>
         </Link>
       ) : null}
 
       {toast ? (
-        <div className="mx-4 mt-3 rounded-[10px] bg-[#FFF3E0] px-3 py-2 text-sm text-[#BF360C] md:mx-6" role="status">
+        <div
+          className="mx-4 mt-3 rounded-[10px] bg-[#FFF3E0] px-3 py-2 text-sm text-[#BF360C] md:mx-6"
+          role="status"
+        >
           {toast}
-          <button type="button" className="ml-2 underline" onClick={() => setToast(null)}>
+          <button
+            type="button"
+            className="ml-2 underline"
+            onClick={() => setToast(null)}
+          >
             Cerrar
           </button>
         </div>
@@ -85,7 +110,10 @@ export function TripSearchView() {
             <Spinner label="Cargando servicios…" />
           </div>
         ) : error ? (
-          <EmptyState title={error} action={<Button onClick={() => void reload()}>Reintentar</Button>} />
+          <EmptyState
+            title={error}
+            action={<Button onClick={() => void reload()}>Reintentar</Button>}
+          />
         ) : trips.length === 0 ? (
           <EmptyState
             title="No hay servicios activos"
@@ -104,12 +132,17 @@ export function TripSearchView() {
             {trips.map((trip) => (
               <li key={trip.id}>
                 <Card>
-                  <TripTypeBadge tripTypeLabel={trip.tripTypeLabel} tripTypeId={trip.tripTypeId} />
+                  <TripTypeBadge
+                    tripTypeLabel={trip.tripTypeLabel}
+                    tripTypeId={trip.tripTypeId}
+                  />
                   <p className="mt-2 text-xs text-[var(--gopoli-text-muted,#757575)]">
                     {trip.departureDate} — {trip.departureTime}
                   </p>
                   {trip.description ? (
-                    <p className="mt-2 text-sm text-[var(--foreground,#171717)]">{trip.description}</p>
+                    <p className="mt-2 text-sm text-[var(--foreground,#171717)]">
+                      {trip.description}
+                    </p>
                   ) : null}
                   <Button
                     fullWidth
@@ -136,7 +169,10 @@ export function TripSearchView() {
         ) : activeTripId != null ? (
           <>
             <Link href={`/groups/${activeTripId}`}>
-              <Button variant="secondary" leftIcon={<span aria-hidden>👥</span>}>
+              <Button
+                variant="secondary"
+                leftIcon={<span aria-hidden>👥</span>}
+              >
                 Ver mi grupo
               </Button>
             </Link>
@@ -148,7 +184,9 @@ export function TripSearchView() {
           </>
         ) : (
           <Link href="/map">
-            <Button leftIcon={<span aria-hidden>+</span>}>Crear servicio</Button>
+            <Button leftIcon={<span aria-hidden>+</span>}>
+              Crear servicio
+            </Button>
           </Link>
         )}
       </div>

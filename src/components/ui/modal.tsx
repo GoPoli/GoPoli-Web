@@ -93,8 +93,12 @@ export function Modal({
             </span>
           </button>
         </div>
-        <div className="text-sm text-[var(--foreground,#171717)]">{children}</div>
-        {footer ? <div className="mt-5 flex flex-wrap justify-end gap-2">{footer}</div> : null}
+        <div className="text-sm text-[var(--foreground,#171717)]">
+          {children}
+        </div>
+        {footer ? (
+          <div className="mt-5 flex flex-wrap justify-end gap-2">{footer}</div>
+        ) : null}
       </div>
     </div>
   );

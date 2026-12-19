@@ -16,5 +16,17 @@ export {
 export type { AuthSession } from "./session";
 export { LoginForm } from "./LoginForm";
 export { SignupForm } from "./SignupForm";
-export type { User, Vehicle, LoginResponse, LoginPayload, RegisterPayload } from "./types";
-export { confirmationError, emailError, nameError, passwordError, phoneError } from "./validations";
+export type {
+  User,
+  Vehicle,
+  LoginResponse,
+  LoginPayload,
+  RegisterPayload,
+} from "./types";
+export {
+  confirmationError,
+  emailError,
+  nameError,
+  passwordError,
+  phoneError,
+} from "./validations";

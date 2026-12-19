@@ -78,7 +78,9 @@ export function EditProfileForm() {
           if (fallback) {
             fillForm(fallback);
           } else {
-            setLoadError(e instanceof ApiError ? e.message : "No se pudo cargar el perfil");
+            setLoadError(
+              e instanceof ApiError ? e.message : "No se pudo cargar el perfil",
+            );
           }
         })
         .finally(() => setLoading(false)),
@@ -119,7 +121,10 @@ export function EditProfileForm() {
       setUser(updated);
       setToast({ message: "Foto actualizada", tone: "ok" });
     } catch (e) {
-      setToast({ message: e instanceof ApiError ? e.message : "No se pudo subir la foto", tone: "err" });
+      setToast({
+        message: e instanceof ApiError ? e.message : "No se pudo subir la foto",
+        tone: "err",
+      });
     } finally {
       setUploadingPhoto(false);
     }
@@ -142,7 +147,10 @@ export function EditProfileForm() {
       router.push("/profile");
       router.refresh();
     } catch (err) {
-      setToast({ message: err instanceof ApiError ? err.message : "Error al guardar", tone: "err" });
+      setToast({
+        message: err instanceof ApiError ? err.message : "Error al guardar",
+        tone: "err",
+      });
     } finally {
       setSaving(false);
     }
@@ -166,13 +174,18 @@ export function EditProfileForm() {
   }
 
   return (
-    <form onSubmit={(e) => void onSubmit(e)} className="mx-auto w-full max-w-lg space-y-5 px-4 pb-28 pt-4 md:pb-10">
+    <form
+      onSubmit={(e) => void onSubmit(e)}
+      className="mx-auto w-full max-w-lg space-y-5 px-4 pb-28 pt-4 md:pb-10"
+    >
       {toast ? (
         <div
           role="status"
           className={[
             "rounded-lg px-4 py-3 text-sm text-white",
-            toast.tone === "ok" ? "bg-[var(--gopoli-secondary,#2E7D32)]" : "bg-red-700",
+            toast.tone === "ok"
+              ? "bg-[var(--gopoli-secondary,#2E7D32)]"
+              : "bg-red-700",
           ].join(" ")}
         >
           {toast.message}
@@ -181,7 +194,11 @@ export function EditProfileForm() {
 
       <div className="flex flex-col items-center gap-2">
         <div className="relative">
-          <ProfileAvatar photoBase64={photoBase64} radius={56} onClick={uploadingPhoto ? undefined : openPhotoPicker} />
+          <ProfileAvatar
+            photoBase64={photoBase64}
+            radius={56}
+            onClick={uploadingPhoto ? undefined : openPhotoPicker}
+          />
           {uploadingPhoto ? (
             <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40">
               <Spinner size="sm" label="Subiendo foto…" />
@@ -237,16 +254,25 @@ export function EditProfileForm() {
         autoComplete="tel"
       />
       <div>
-        <label htmlFor="profile-program" className="mb-1.5 block text-sm font-medium text-[var(--gopoli-text-muted)]">
+        <label
+          htmlFor="profile-program"
+          className="mb-1.5 block text-sm font-medium text-[var(--gopoli-text-muted)]"
+        >
           Carrera
         </label>
         <select
           id="profile-program"
           value={programId}
           disabled={saving}
-          onChange={(e) => setProgramId(e.target.value === "" ? "" : Number.parseInt(e.target.value, 10))}
+          onChange={(e) =>
+            setProgramId(
+              e.target.value === "" ? "" : Number.parseInt(e.target.value, 10),
+            )
+          }
           aria-invalid={fieldErrors.program ? true : undefined}
-          aria-describedby={fieldErrors.program ? "profile-program-error" : undefined}
+          aria-describedby={
+            fieldErrors.program ? "profile-program-error" : undefined
+          }
           className="min-h-12 w-full rounded-xl border border-[var(--gopoli-field-border)] bg-white px-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gopoli-primary)]"
         >
           <option value="">{SELECT_PROGRAM}</option>
@@ -257,7 +283,11 @@ export function EditProfileForm() {
           ))}
         </select>
         {fieldErrors.program ? (
-          <p id="profile-program-error" role="alert" className="mt-1.5 text-sm text-red-700">
+          <p
+            id="profile-program-error"
+            role="alert"
+            className="mt-1.5 text-sm text-red-700"
+          >
             {fieldErrors.program}
           </p>
         ) : null}

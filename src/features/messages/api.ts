@@ -1,5 +1,11 @@
 import { apiRequest } from "@/lib/api/client";
-import { asRecords, isRecord, toInt, toOptionalText, toText } from "@/lib/parse";
+import {
+  asRecords,
+  isRecord,
+  toInt,
+  toOptionalText,
+  toText,
+} from "@/lib/parse";
 import type { Message } from "./types";
 
 function parseMessage(raw: unknown): Message | null {
@@ -18,7 +24,10 @@ function parseMessage(raw: unknown): Message | null {
   };
 }
 
-export async function fetchMessages(tripId: number, signal?: AbortSignal): Promise<Message[]> {
+export async function fetchMessages(
+  tripId: number,
+  signal?: AbortSignal,
+): Promise<Message[]> {
   const json = await apiRequest(`/trips/${tripId}/messages`, {
     signal,
     fallbackError: "Error al listar mensajes",
@@ -28,7 +37,10 @@ export async function fetchMessages(tripId: number, signal?: AbortSignal): Promi
     .filter((message): message is Message => message != null);
 }
 
-export async function sendMessage(tripId: number, content: string): Promise<Message> {
+export async function sendMessage(
+  tripId: number,
+  content: string,
+): Promise<Message> {
   const json = await apiRequest(`/trips/${tripId}/messages`, {
     method: "POST",
     body: { content },

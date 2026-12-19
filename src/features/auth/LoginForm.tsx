@@ -47,7 +47,10 @@ export function LoginForm() {
       noValidate
     >
       <div className="mt-4 flex justify-center">
-        <GoPoliBrand markClassName="size-10" wordmarkClassName="text-[2.4rem]" />
+        <GoPoliBrand
+          markClassName="size-10"
+          wordmarkClassName="text-[2.4rem]"
+        />
       </div>
 
       <h1 className="sr-only">GoPoli</h1>
@@ -132,7 +135,6 @@ export function LoginForm() {
           Crear una nueva cuenta
         </Link>
       </p>
-
     </form>
   );
 }

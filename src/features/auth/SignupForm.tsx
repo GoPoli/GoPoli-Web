@@ -9,7 +9,13 @@ import type { Program } from "@/features/catalog/types";
 import { ApiError } from "@/lib/api/client";
 import { useAuth } from "./auth-context";
 import { EyeIcon } from "./EyeIcon";
-import { confirmationError, emailError, nameError, passwordError, phoneError } from "./validations";
+import {
+  confirmationError,
+  emailError,
+  nameError,
+  passwordError,
+  phoneError,
+} from "./validations";
 
 type FieldErrors = {
   email?: string;
@@ -23,7 +29,9 @@ type FieldErrors = {
 const SELECT_PROGRAM = "Selecciona tu carrera";
 
 function programsErrorMessage(err: unknown): string {
-  return err instanceof ApiError ? err.message : "No se pudieron cargar las carreras";
+  return err instanceof ApiError
+    ? err.message
+    : "No se pudieron cargar las carreras";
 }
 
 export function SignupForm() {
@@ -104,7 +112,11 @@ export function SignupForm() {
       await register({ email, password, name, phone, programId });
       setSuccessOpen(true);
     } catch (err) {
-      setGlobalMessage(err instanceof ApiError ? err.message : "Error de conexión con el servidor");
+      setGlobalMessage(
+        err instanceof ApiError
+          ? err.message
+          : "Error de conexión con el servidor",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -117,12 +129,18 @@ export function SignupForm() {
 
   return (
     <>
-      <form onSubmit={onSubmit} className="mx-auto flex w-full min-w-0 max-w-md flex-col px-5 py-6 sm:px-7" noValidate>
+      <form
+        onSubmit={onSubmit}
+        className="mx-auto flex w-full min-w-0 max-w-md flex-col px-5 py-6 sm:px-7"
+        noValidate
+      >
         <div className="flex justify-center">
           <GoPoliBrand markClassName="size-10" wordmarkClassName="text-4xl" />
         </div>
         <h1 className="sr-only">GoPoli</h1>
-        <h2 className="mt-2 text-center text-xl font-semibold text-[var(--gopoli-primary,#1B5E20)]">Crea tu cuenta</h2>
+        <h2 className="mt-2 text-center text-xl font-semibold text-[var(--gopoli-primary,#1B5E20)]">
+          Crea tu cuenta
+        </h2>
         <p className="mt-2 text-center text-sm leading-relaxed text-[var(--gopoli-text-muted,#757575)]">
           Completa tus datos con correo institucional @elpoli.edu.co
         </p>
@@ -157,7 +175,9 @@ export function SignupForm() {
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 className="rounded p-1 text-[var(--gopoli-text-muted,#757575)] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gopoli-primary,#1B5E20)]"
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                aria-label={
+                  showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+                }
               >
                 <EyeIcon open={showPassword} />
               </button>
@@ -179,7 +199,11 @@ export function SignupForm() {
                 type="button"
                 onClick={() => setShowConfirmation((v) => !v)}
                 className="rounded p-1 text-[var(--gopoli-text-muted,#757575)] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gopoli-primary,#1B5E20)]"
-                aria-label={showConfirmation ? "Ocultar confirmación" : "Mostrar confirmación"}
+                aria-label={
+                  showConfirmation
+                    ? "Ocultar confirmación"
+                    : "Mostrar confirmación"
+                }
               >
                 <EyeIcon open={showConfirmation} />
               </button>
@@ -199,7 +223,10 @@ export function SignupForm() {
           />
 
           <div className="w-full">
-            <label htmlFor="program" className="mb-1.5 block text-sm font-medium text-[var(--gopoli-text-muted,#757575)]">
+            <label
+              htmlFor="program"
+              className="mb-1.5 block text-sm font-medium text-[var(--gopoli-text-muted,#757575)]"
+            >
               Carrera
             </label>
             {loadingPrograms ? (
@@ -211,12 +238,19 @@ export function SignupForm() {
                 <p role="alert" className="text-sm text-red-600">
                   {programsError}
                 </p>
-                <Button type="button" variant="ghost" size="sm" onClick={() => void reloadPrograms()}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => void reloadPrograms()}
+                >
                   Reintentar
                 </Button>
               </div>
             ) : programs.length === 0 ? (
-              <p className="text-sm text-[var(--gopoli-text-muted,#757575)]">No hay carreras disponibles.</p>
+              <p className="text-sm text-[var(--gopoli-text-muted,#757575)]">
+                No hay carreras disponibles.
+              </p>
             ) : (
               <select
                 id="program"
@@ -234,7 +268,9 @@ export function SignupForm() {
                   "text-[var(--foreground,#171717)]",
                   "focus:outline-none focus:border-2 focus:border-[var(--gopoli-primary,#1B5E20)]",
                   "disabled:cursor-not-allowed disabled:opacity-60",
-                  fieldErrors.program ? "border-red-500" : "border-[var(--gopoli-border,#E0E0E0)]",
+                  fieldErrors.program
+                    ? "border-red-500"
+                    : "border-[var(--gopoli-border,#E0E0E0)]",
                 ].join(" ")}
               >
                 <option value="">{SELECT_PROGRAM}</option>
@@ -273,7 +309,14 @@ export function SignupForm() {
           </p>
         ) : null}
 
-        <Button type="submit" variant="primary" size="lg" fullWidth loading={submitting} className="mt-6">
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          fullWidth
+          loading={submitting}
+          className="mt-6"
+        >
           Crear cuenta
         </Button>
 

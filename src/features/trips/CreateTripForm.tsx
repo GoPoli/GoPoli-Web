@@ -18,7 +18,11 @@ export type LatLng = { lat: number; lng: number };
 export type CreateTripFormProps = {
   onTripCreated: (tripId: number) => void;
   destinationQuery?: string;
-  onCoordinatesSelected?: (departure: LatLng | null, arrival: LatLng | null, warning?: string) => void;
+  onCoordinatesSelected?: (
+    departure: LatLng | null,
+    arrival: LatLng | null,
+    warning?: string,
+  ) => void;
   blockedMessage?: string | null;
   stickyAction?: boolean;
   onNoResults?: (noResults: boolean) => void;
@@ -28,7 +32,8 @@ const MISSING_COORDINATES =
   "no tiene coordenadas en el servidor. Reinicia la API y revisa el log de coordenadas de ubicaciones.";
 
 function toLatLng(location: Location | undefined): LatLng | null {
-  if (!location || location.latitude == null || location.longitude == null) return null;
+  if (!location || location.latitude == null || location.longitude == null)
+    return null;
   return { lat: location.latitude, lng: location.longitude };
 }
 
@@ -150,7 +155,8 @@ export function CreateTripForm({
     }
   }
 
-  const suggestions = destinationQuery.trim() && filtered.length > 0 ? filtered.slice(0, 6) : [];
+  const suggestions =
+    destinationQuery.trim() && filtered.length > 0 ? filtered.slice(0, 6) : [];
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5">
@@ -204,7 +210,9 @@ export function CreateTripForm({
         </label>
         {suggestions.length > 0 ? (
           <div className="mb-3">
-            <p className="mb-2 text-xs text-[var(--gopoli-text-muted)]">Sugerencias</p>
+            <p className="mb-2 text-xs text-[var(--gopoli-text-muted)]">
+              Sugerencias
+            </p>
             <div className="flex flex-wrap gap-2">
               {suggestions.map((l) => (
                 <button
@@ -239,7 +247,10 @@ export function CreateTripForm({
       </div>
 
       <div>
-        <label htmlFor="trip-date" className="mb-2 block text-sm font-semibold text-[var(--gopoli-pine)]">
+        <label
+          htmlFor="trip-date"
+          className="mb-2 block text-sm font-semibold text-[var(--gopoli-pine)]"
+        >
           Fecha *
         </label>
         <input
@@ -254,7 +265,10 @@ export function CreateTripForm({
       </div>
 
       <div>
-        <label htmlFor="trip-time" className="mb-2 block text-sm font-semibold text-[var(--gopoli-pine)]">
+        <label
+          htmlFor="trip-time"
+          className="mb-2 block text-sm font-semibold text-[var(--gopoli-pine)]"
+        >
           Hora de salida *
         </label>
         <input
@@ -268,7 +282,9 @@ export function CreateTripForm({
       </div>
 
       <fieldset disabled={blocked}>
-        <legend className="mb-2 text-sm font-semibold text-[var(--gopoli-pine)]">Tipo de viaje *</legend>
+        <legend className="mb-2 text-sm font-semibold text-[var(--gopoli-pine)]">
+          Tipo de viaje *
+        </legend>
         <label className="mb-2 flex cursor-pointer gap-3">
           <input
             type="radio"
@@ -315,7 +331,9 @@ export function CreateTripForm({
       />
 
       <div>
-        <p className="mb-2 text-sm font-semibold text-[var(--gopoli-pine)]">Capacidad *</p>
+        <p className="mb-2 text-sm font-semibold text-[var(--gopoli-pine)]">
+          Capacidad *
+        </p>
         <div className="flex items-center justify-center gap-6">
           <button
             type="button"
@@ -326,7 +344,9 @@ export function CreateTripForm({
           >
             −
           </button>
-          <span className="text-[28px] font-bold tabular-nums text-[var(--gopoli-accent)]">{capacity}</span>
+          <span className="text-[28px] font-bold tabular-nums text-[var(--gopoli-accent)]">
+            {capacity}
+          </span>
           <button
             type="button"
             aria-label="Aumentar capacidad"
@@ -346,14 +366,22 @@ export function CreateTripForm({
             : "contents"
         }
       >
-        <Button type="submit" fullWidth size="lg" loading={submitting} disabled={blocked || loadingLocations}>
+        <Button
+          type="submit"
+          fullWidth
+          size="lg"
+          loading={submitting}
+          disabled={blocked || loadingLocations}
+        >
           Confirmar viaje
         </Button>
 
         {message ? (
           <p
             className={`mt-2 text-center text-sm ${
-              message.includes("exitosamente") ? "text-[var(--gopoli-secondary,#2E7D32)]" : "text-red-600"
+              message.includes("exitosamente")
+                ? "text-[var(--gopoli-secondary,#2E7D32)]"
+                : "text-red-600"
             }`}
             role="status"
           >

@@ -10,5 +10,7 @@ export function shellTitle(
   pathname: string,
   sections: readonly ShellSection[],
 ): string | null {
-  return sections.find((section) => isWithin(pathname, section.href))?.title ?? null;
+  return (
+    sections.find((section) => isWithin(pathname, section.href))?.title ?? null
+  );
 }

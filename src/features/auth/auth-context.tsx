@@ -19,7 +19,12 @@ import {
   subscribeSession,
   type AuthSession,
 } from "./session";
-import type { LoginPayload, LoginResponse, RegisterPayload, User } from "./types";
+import type {
+  LoginPayload,
+  LoginResponse,
+  RegisterPayload,
+  User,
+} from "./types";
 
 export type AuthContextValue = {
   token: string | null;
@@ -38,7 +43,11 @@ function getServerSnapshot(): AuthSession | null {
 }
 
 function useSessionSnapshot(): AuthSession | null {
-  return useSyncExternalStore(subscribeSession, getSessionSnapshot, getServerSnapshot);
+  return useSyncExternalStore(
+    subscribeSession,
+    getSessionSnapshot,
+    getServerSnapshot,
+  );
 }
 
 function useLogout(): () => void {

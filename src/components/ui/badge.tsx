@@ -64,8 +64,7 @@ export function TripTypeBadge({
         ? "Grupo conductor"
         : "Grupo de viaje";
 
-  const isDriverTrip =
-    id === 3 || label.toLowerCase().includes("driver");
+  const isDriverTrip = id === 3 || label.toLowerCase().includes("driver");
 
   return (
     <Badge tone={isDriverTrip ? "driver" : "primary"} className={className}>

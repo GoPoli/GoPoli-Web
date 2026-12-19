@@ -25,8 +25,7 @@ const variantClass: Record<ButtonVariant, string> = {
     "bg-[var(--gopoli-secondary,#2E7D32)] text-white hover:opacity-90 disabled:opacity-50",
   outline:
     "bg-transparent text-[var(--gopoli-primary,#1B5E20)] border border-[var(--gopoli-primary,#1B5E20)] hover:bg-[var(--gopoli-primary,#1B5E20)]/5 disabled:opacity-50",
-  danger:
-    "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600/50",
+  danger: "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-600/50",
   ghost:
     "bg-transparent text-[var(--gopoli-primary,#1B5E20)] hover:bg-[var(--gopoli-primary,#1B5E20)]/8 disabled:opacity-50",
 };

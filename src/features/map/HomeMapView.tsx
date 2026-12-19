@@ -12,8 +12,17 @@ import {
   type SheetSnap,
   type TripUiKind,
 } from "@/components/ride";
-import { CreateTripForm, fetchTrip, useUserTrips, type LatLng } from "@/features/trips";
-import { fetchLocations, findLocationById, locationLatLng } from "@/features/catalog";
+import {
+  CreateTripForm,
+  fetchTrip,
+  useUserTrips,
+  type LatLng,
+} from "@/features/trips";
+import {
+  fetchLocations,
+  findLocationById,
+  locationLatLng,
+} from "@/features/catalog";
 import { GoPoliMap } from "./GoPoliMap";
 import { routeBetween } from "./route-service";
 import type { LatLngLiteral, MapMarker } from "./types";
@@ -21,7 +30,11 @@ import type { LatLngLiteral, MapMarker } from "./types";
 const ACTIVE_TRIP_MESSAGE =
   "Ya tienes un servicio activo. En la pestaña Viajes abre “Mi grupo” y, si eres creador, cancela o finaliza el viaje para poder crear otro.";
 
-function tripMarkers(departure: LatLng | null, arrival: LatLng | null, inProgress: boolean): MapMarker[] {
+function tripMarkers(
+  departure: LatLng | null,
+  arrival: LatLng | null,
+  inProgress: boolean,
+): MapMarker[] {
   const markers: MapMarker[] = [];
   if (departure) {
     markers.push({
@@ -71,7 +84,10 @@ export function HomeMapView() {
   const [hasSelection, setHasSelection] = useState(false);
   const [noResults, setNoResults] = useState(false);
 
-  const blockedMessage = useMemo(() => (activeTripId != null ? ACTIVE_TRIP_MESSAGE : null), [activeTripId]);
+  const blockedMessage = useMemo(
+    () => (activeTripId != null ? ACTIVE_TRIP_MESSAGE : null),
+    [activeTripId],
+  );
 
   const applyEndpoints = useCallback(
     (departure: LatLng | null, arrival: LatLng | null, inProgress: boolean) =>
@@ -136,7 +152,15 @@ export function HomeMapView() {
     if (activeTripId != null) return "active_group";
     if (hasSelection && markers.length >= 2) return "planning";
     return "empty";
-  }, [warning, routeFailed, noResults, inProgressTripId, activeTripId, hasSelection, markers.length]);
+  }, [
+    warning,
+    routeFailed,
+    noResults,
+    inProgressTripId,
+    activeTripId,
+    hasSelection,
+    markers.length,
+  ]);
 
   const peekTitle =
     tripKind === "in_progress"
@@ -181,7 +205,12 @@ export function HomeMapView() {
           <TripStatusBanner kind="active_group" tripId={activeTripId} />
         ) : null}
 
-        <OriginDestStack originHint={markers.find((m) => m.id === "departure")?.title ?? "Salida (elige en la hoja)"}>
+        <OriginDestStack
+          originHint={
+            markers.find((m) => m.id === "departure")?.title ??
+            "Salida (elige en la hoja)"
+          }
+        >
           <SearchPill
             value={destinationQuery}
             onChange={(v) => {
@@ -196,7 +225,10 @@ export function HomeMapView() {
         {warning || routeFailed ? (
           <TripStatusBanner
             kind="route_error"
-            message={warning ?? "No se pudo trazar la ruta entre esos puntos. Prueba otras ubicaciones."}
+            message={
+              warning ??
+              "No se pudo trazar la ruta entre esos puntos. Prueba otras ubicaciones."
+            }
             onDismissError={() => {
               setWarning(null);
               setRouteFailed(false);
@@ -207,13 +239,21 @@ export function HomeMapView() {
         {noResults ? <TripStatusBanner kind="no_results" /> : null}
       </div>
 
-      <BottomSheet.Root id="create-trip-panel" snap={sheetSnap} onSnapChange={setSheetSnap}>
+      <BottomSheet.Root
+        id="create-trip-panel"
+        snap={sheetSnap}
+        onSnapChange={setSheetSnap}
+      >
         <BottomSheet.Handle />
         <BottomSheet.PeekSummary>
           <TripSheetSummary
             title={peekTitle}
             subtitle={peekSubtitle}
-            signalLabel={tripKind === "planning" || tripKind === "in_progress" ? "Destino marcado" : null}
+            signalLabel={
+              tripKind === "planning" || tripKind === "in_progress"
+                ? "Destino marcado"
+                : null
+            }
           />
         </BottomSheet.PeekSummary>
 
@@ -222,10 +262,13 @@ export function HomeMapView() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-[var(--gopoli-pine)]">
-                  {tripKind === "in_progress" ? "Viaje en curso" : "Crear servicio"}
+                  {tripKind === "in_progress"
+                    ? "Viaje en curso"
+                    : "Crear servicio"}
                 </h2>
                 <p className="mt-0.5 text-sm text-[var(--gopoli-text-muted)]">
-                  Elige salida y destino: la ruta usa las coordenadas del servidor.
+                  Elige salida y destino: la ruta usa las coordenadas del
+                  servidor.
                 </p>
               </div>
               {groupTripId != null ? (

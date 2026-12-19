@@ -1,7 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Badge, Button, Card, EmptyState, Spinner, TripTypeBadge } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  Spinner,
+  TripTypeBadge,
+} from "@/components/ui";
 import { fetchTripHistory } from "@/features/profile/api";
 import type { TripHistoryItem } from "@/features/profile/types";
 import { ApiError } from "@/lib/api/client";
@@ -15,7 +22,13 @@ export function TripHistoryView() {
     () =>
       fetchTripHistory()
         .then(setTrips)
-        .catch((e: unknown) => setError(e instanceof ApiError ? e.message : "No se pudo cargar el historial"))
+        .catch((e: unknown) =>
+          setError(
+            e instanceof ApiError
+              ? e.message
+              : "No se pudo cargar el historial",
+          ),
+        )
         .finally(() => setLoading(false)),
     [],
   );
@@ -62,15 +75,20 @@ export function TripHistoryView() {
         <Card key={trip.tripId} padding="md">
           <div className="mb-2.5 flex flex-wrap gap-2">
             <TripTypeBadge tripTypeLabel={trip.tripTypeLabel ?? "Viaje"} />
-            <Badge tone="driver">{trip.myParticipationRoleLabel ?? "Pasajero"}</Badge>
+            <Badge tone="driver">
+              {trip.myParticipationRoleLabel ?? "Pasajero"}
+            </Badge>
           </div>
           <p className="text-[15px] font-semibold">
-            {trip.departureLocationName ?? "Salida"} → {trip.arrivalLocationName ?? "Llegada"}
+            {trip.departureLocationName ?? "Salida"} →{" "}
+            {trip.arrivalLocationName ?? "Llegada"}
           </p>
           <p className="mt-1 text-[13px] text-[var(--gopoli-text-muted,#757575)]">
             {[trip.departureDate, trip.departureTime].filter(Boolean).join(" ")}
           </p>
-          {trip.description ? <p className="mt-1.5 text-[13px]">{trip.description}</p> : null}
+          {trip.description ? (
+            <p className="mt-1.5 text-[13px]">{trip.description}</p>
+          ) : null}
           <p className="mt-3 text-[13px] font-semibold">Participantes</p>
           <ul className="mt-1.5 space-y-1">
             {trip.participants.map((p, index) => (
@@ -79,7 +97,13 @@ export function TripHistoryView() {
                 className="flex items-center justify-between gap-2 text-sm"
               >
                 <span className="min-w-0 truncate">{p.userName}</span>
-                <Badge tone={p.participationRoleLabel === "Conductor" ? "primary" : "neutral"}>
+                <Badge
+                  tone={
+                    p.participationRoleLabel === "Conductor"
+                      ? "primary"
+                      : "neutral"
+                  }
+                >
                   {p.participationRoleLabel}
                 </Badge>
               </li>

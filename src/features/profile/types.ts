@@ -43,7 +43,9 @@ export function parseTripHistoryItem(json: unknown): TripHistoryItem {
     departureLocationName: toOptionalText(json.departureLocationName),
     arrivalLocationName: toOptionalText(json.arrivalLocationName),
     myParticipationRoleLabel: toOptionalText(json.myParticipationRoleLabel),
-    participants: Array.isArray(json.participants) ? json.participants.map(parseParticipant) : [],
+    participants: Array.isArray(json.participants)
+      ? json.participants.map(parseParticipant)
+      : [],
   };
 }
 

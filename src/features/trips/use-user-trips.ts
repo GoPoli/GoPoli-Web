@@ -15,7 +15,11 @@ export type UserTrips = {
 type UserTripsResult =
   | { kind: "no-session" }
   | { kind: "error"; message: string }
-  | { kind: "ok"; activeTripId: number | null; inProgressTripId: number | null };
+  | {
+      kind: "ok";
+      activeTripId: number | null;
+      inProgressTripId: number | null;
+    };
 
 async function loadUserTrips(): Promise<UserTripsResult> {
   const userId = getSessionUserId();
@@ -27,9 +31,16 @@ async function loadUserTrips(): Promise<UserTripsResult> {
       fetchActiveTripId(userId),
       fetchTripInProgress(userId),
     ]);
-    return { kind: "ok", activeTripId, inProgressTripId: inProgress?.id ?? null };
+    return {
+      kind: "ok",
+      activeTripId,
+      inProgressTripId: inProgress?.id ?? null,
+    };
   } catch (e) {
-    return { kind: "error", message: e instanceof Error ? e.message : "Error al cargar viajes" };
+    return {
+      kind: "error",
+      message: e instanceof Error ? e.message : "Error al cargar viajes",
+    };
   }
 }
 

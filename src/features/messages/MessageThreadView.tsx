@@ -18,7 +18,10 @@ function formatTime(iso: string): string {
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+  return date.toLocaleTimeString("es-CO", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export function MessageThreadView({ tripId }: MessageThreadViewProps) {
@@ -43,7 +46,8 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
           setError(null);
         })
         .catch((e: unknown) => {
-          if (showError) setError(e instanceof ApiError ? e.message : "Error de conexión");
+          if (showError)
+            setError(e instanceof ApiError ? e.message : "Error de conexión");
         })
         .finally(() => setLoading(false));
     },
@@ -88,8 +92,12 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
     <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col bg-[var(--gopoli-paper,#F7FBF8)] md:my-6 md:rounded-2xl md:border md:border-[var(--gopoli-border,#E0E0E0)] md:bg-white">
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--gopoli-border,#E0E0E0)] px-4 py-3 md:px-6">
         <div>
-          <h1 className="text-lg font-bold text-[var(--gopoli-primary,#1B5E20)]">Chat del grupo</h1>
-          <p className="text-xs text-[var(--gopoli-text-muted,#757575)]">Servicio #{tripId}</p>
+          <h1 className="text-lg font-bold text-[var(--gopoli-primary,#1B5E20)]">
+            Chat del grupo
+          </h1>
+          <p className="text-xs text-[var(--gopoli-text-muted,#757575)]">
+            Servicio #{tripId}
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
@@ -112,17 +120,32 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
           <Spinner label="Cargando mensajes…" />
         </div>
       ) : visibleError && messages.length === 0 ? (
-        <EmptyState title={visibleError} action={<Button onClick={() => void reload()}>Reintentar</Button>} />
+        <EmptyState
+          title={visibleError}
+          action={<Button onClick={() => void reload()}>Reintentar</Button>}
+        />
       ) : (
         <>
-          <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 md:p-6">
+          <div
+            ref={listRef}
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 md:p-6"
+          >
             {messages.length === 0 ? (
-              <EmptyState title="Aún no hay mensajes" description="Escribe algo para coordinar con tu grupo." />
+              <EmptyState
+                title="Aún no hay mensajes"
+                description="Escribe algo para coordinar con tu grupo."
+              />
             ) : (
               messages.map((m) => {
                 const mine = m.userId === sessionUserId;
                 return (
-                  <div key={m.id} className={["flex", mine ? "justify-end" : "justify-start"].join(" ")}>
+                  <div
+                    key={m.id}
+                    className={[
+                      "flex",
+                      mine ? "justify-end" : "justify-start",
+                    ].join(" ")}
+                  >
                     <div
                       className={[
                         "max-w-[85%] rounded-2xl px-3.5 py-2.5",
@@ -136,11 +159,15 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
                           {m.userName ?? "Usuario"}
                         </p>
                       ) : null}
-                      <p className="whitespace-pre-wrap break-words text-sm leading-snug">{m.content}</p>
+                      <p className="whitespace-pre-wrap break-words text-sm leading-snug">
+                        {m.content}
+                      </p>
                       <p
                         className={[
                           "mt-1 text-right text-[10px]",
-                          mine ? "text-white/70" : "text-[var(--gopoli-text-muted,#757575)]",
+                          mine
+                            ? "text-white/70"
+                            : "text-[var(--gopoli-text-muted,#757575)]",
                         ].join(" ")}
                       >
                         {formatTime(m.sentAt)}
@@ -153,7 +180,10 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
           </div>
 
           {visibleError && messages.length > 0 ? (
-            <p className="shrink-0 px-4 text-sm text-red-600 md:px-6" role="alert">
+            <p
+              className="shrink-0 px-4 text-sm text-red-600 md:px-6"
+              role="alert"
+            >
               {visibleError}
             </p>
           ) : null}
@@ -173,7 +203,10 @@ export function MessageThreadView({ tripId }: MessageThreadViewProps) {
                 fullWidth
               />
             </div>
-            <Button type="submit" disabled={sending || !draft.trim() || noSession}>
+            <Button
+              type="submit"
+              disabled={sending || !draft.trim() || noSession}
+            >
               {sending ? "…" : "Enviar"}
             </Button>
           </form>

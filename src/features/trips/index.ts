@@ -27,7 +27,11 @@ export {
   fetchTripInProgress,
   fetchActiveTripId,
 } from "./api";
-export { CreateTripForm, type CreateTripFormProps, type LatLng } from "./CreateTripForm";
+export {
+  CreateTripForm,
+  type CreateTripFormProps,
+  type LatLng,
+} from "./CreateTripForm";
 export { TripSearchView } from "./TripSearchView";
 export { TripsTabView } from "./TripsTabView";
 export { useUserTrips, type UserTrips } from "./use-user-trips";

@@ -5,7 +5,8 @@ import { Button, Card, EmptyState, Spinner } from "@/components/ui";
 import { useUserTrips } from "./use-user-trips";
 
 export function TripsTabView() {
-  const { activeTripId, inProgressTripId, loading, error, refresh } = useUserTrips();
+  const { activeTripId, inProgressTripId, loading, error, refresh } =
+    useUserTrips();
 
   if (loading) {
     return (
@@ -20,16 +21,23 @@ export function TripsTabView() {
   return (
     <div className="mx-auto w-full max-w-2xl p-4 md:p-6">
       <div className="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--gopoli-primary,#1B5E20)_20%,transparent)] bg-[color-mix(in_srgb,var(--gopoli-primary,#1B5E20)_12%,transparent)] p-[18px]">
-        <h1 className="text-xl font-bold text-[var(--gopoli-primary,#1B5E20)]">Viajes</h1>
+        <h1 className="text-xl font-bold text-[var(--gopoli-primary,#1B5E20)]">
+          Viajes
+        </h1>
         <p className="mt-1.5 text-[13px] leading-snug text-[var(--gopoli-text-muted,#757575)]">
-          Tu grupo en planificación, el viaje en marcha y la ruta en el mapa de Inicio.
+          Tu grupo en planificación, el viaje en marcha y la ruta en el mapa de
+          Inicio.
         </p>
       </div>
 
       {error ? (
         <p className="mb-4 text-sm text-red-600" role="alert">
           {error}{" "}
-          <button type="button" className="underline" onClick={() => void refresh()}>
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void refresh()}
+          >
             Reintentar
           </button>
         </p>
@@ -75,7 +83,10 @@ export function TripsTabView() {
                     Planificación — miembros, iniciar o cancelar
                   </p>
                 </div>
-                <span aria-hidden className="text-[var(--gopoli-text-muted,#757575)]">
+                <span
+                  aria-hidden
+                  className="text-[var(--gopoli-text-muted,#757575)]"
+                >
                   ›
                 </span>
               </div>

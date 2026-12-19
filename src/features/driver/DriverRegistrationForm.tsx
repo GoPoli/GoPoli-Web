@@ -48,13 +48,19 @@ export function DriverRegistrationForm() {
   }
 
   return (
-    <form onSubmit={(e) => void onSubmit(e)} className="mx-auto w-full max-w-lg space-y-4 px-4 pb-28 pt-4 md:pb-10">
+    <form
+      onSubmit={(e) => void onSubmit(e)}
+      className="mx-auto w-full max-w-lg space-y-4 px-4 pb-28 pt-4 md:pb-10"
+    >
       <p className="text-sm leading-relaxed text-[var(--gopoli-text-muted,#757575)]">
         Completa los datos de tu vehículo para ser conductor en GoPoli.
       </p>
 
       {toast ? (
-        <div role="alert" className="rounded-lg bg-red-700 px-4 py-3 text-sm text-white">
+        <div
+          role="alert"
+          className="rounded-lg bg-red-700 px-4 py-3 text-sm text-white"
+        >
           {toast}
         </div>
       ) : null}

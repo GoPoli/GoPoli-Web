@@ -16,7 +16,12 @@ import {
   TRIP_TYPE_PASSENGER_GROUP,
 } from "@/features/trips";
 import { ApiError } from "@/lib/api/client";
-import { createRecurringRoute, deleteRecurringRoute, fetchRecurringRoutes, updateRecurringRoute } from "./api";
+import {
+  createRecurringRoute,
+  deleteRecurringRoute,
+  fetchRecurringRoutes,
+  updateRecurringRoute,
+} from "./api";
 import type { RecurringRoute, SaveRecurringRoutePayload } from "./types";
 
 const WEEKDAYS: { value: number; short: string; long: string }[] = [
@@ -114,7 +119,10 @@ export function ScheduleView() {
   const isDriver = isSessionDriver();
   const { activeTripId, refresh: refreshUserTrips } = useUserTrips();
 
-  const blockedMessage = useMemo(() => (activeTripId != null ? ACTIVE_TRIP_MESSAGE : null), [activeTripId]);
+  const blockedMessage = useMemo(
+    () => (activeTripId != null ? ACTIVE_TRIP_MESSAGE : null),
+    [activeTripId],
+  );
 
   const [routes, setRoutes] = useState<RecurringRoute[]>([]);
   const [locations, setLocations] = useState<Location[]>([]);
@@ -135,7 +143,10 @@ export function ScheduleView() {
   const query = useCallback(
     (signal?: AbortSignal) => {
       if (userId == null) return Promise.resolve();
-      return Promise.all([fetchRecurringRoutes(userId, signal), fetchLocations(signal)])
+      return Promise.all([
+        fetchRecurringRoutes(userId, signal),
+        fetchLocations(signal),
+      ])
         .then(([routeList, locationList]) => {
           if (signal?.aborted) return;
           setRoutes(routeList);
@@ -143,7 +154,11 @@ export function ScheduleView() {
         })
         .catch((err: unknown) => {
           if (signal?.aborted) return;
-          setError(err instanceof ApiError ? err.message : "No se pudo cargar la agenda");
+          setError(
+            err instanceof ApiError
+              ? err.message
+              : "No se pudo cargar la agenda",
+          );
         })
         .finally(() => {
           if (!signal?.aborted) setLoading(false);
@@ -186,7 +201,9 @@ export function ScheduleView() {
   function toggleWeekday(value: number) {
     setForm((f) => ({
       ...f,
-      weekdays: f.weekdays.includes(value) ? f.weekdays.filter((d) => d !== value) : [...f.weekdays, value],
+      weekdays: f.weekdays.includes(value)
+        ? f.weekdays.filter((d) => d !== value)
+        : [...f.weekdays, value],
     }));
   }
 
@@ -196,7 +213,12 @@ export function ScheduleView() {
       setMessage("No hay sesión activa");
       return;
     }
-    if (form.departureLocationId === "" || form.arrivalLocationId === "" || !form.time || form.weekdays.length === 0) {
+    if (
+      form.departureLocationId === "" ||
+      form.arrivalLocationId === "" ||
+      !form.time ||
+      form.weekdays.length === 0
+    ) {
       setMessage("Completa salida, llegada, hora y al menos un día");
       return;
     }
@@ -265,7 +287,9 @@ export function ScheduleView() {
       void refreshUserTrips();
       router.push(`/groups/${created.id}`);
     } catch (err) {
-      setMessage(err instanceof ApiError ? err.message : "Error al publicar el servicio");
+      setMessage(
+        err instanceof ApiError ? err.message : "Error al publicar el servicio",
+      );
     } finally {
       setPublishingId(null);
     }
@@ -282,9 +306,12 @@ export function ScheduleView() {
   return (
     <div className="mx-auto w-full max-w-2xl p-4 md:p-6">
       <div className="mb-5 rounded-2xl border border-[color-mix(in_srgb,var(--gopoli-primary,#1B5E20)_20%,transparent)] bg-[color-mix(in_srgb,var(--gopoli-primary,#1B5E20)_12%,transparent)] p-[18px]">
-        <h1 className="text-xl font-bold text-[var(--gopoli-primary,#1B5E20)]">Agenda</h1>
+        <h1 className="text-xl font-bold text-[var(--gopoli-primary,#1B5E20)]">
+          Agenda
+        </h1>
         <p className="mt-1.5 text-[13px] leading-snug text-[var(--gopoli-text-muted,#757575)]">
-          Guarda tu trayecto habitual y publícalo hoy sin volver a llenar el formulario del mapa.
+          Guarda tu trayecto habitual y publícalo hoy sin volver a llenar el
+          formulario del mapa.
         </p>
       </div>
 
@@ -301,7 +328,11 @@ export function ScheduleView() {
       {visibleError ? (
         <p className="mb-4 text-sm text-red-600" role="alert">
           {visibleError}{" "}
-          <button type="button" className="underline" onClick={() => void reload()}>
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void reload()}
+          >
             Reintentar
           </button>
         </p>
@@ -337,10 +368,17 @@ export function ScheduleView() {
               <select
                 id="schedule-departure"
                 className={SELECT_CLASS}
-                value={form.departureLocationId === "" ? "" : String(form.departureLocationId)}
+                value={
+                  form.departureLocationId === ""
+                    ? ""
+                    : String(form.departureLocationId)
+                }
                 onChange={(ev) => {
                   const v = ev.target.value;
-                  setForm((f) => ({ ...f, departureLocationId: v === "" ? "" : Number.parseInt(v, 10) }));
+                  setForm((f) => ({
+                    ...f,
+                    departureLocationId: v === "" ? "" : Number.parseInt(v, 10),
+                  }));
                 }}
               >
                 <option value="">Desde dónde sales</option>
@@ -362,10 +400,17 @@ export function ScheduleView() {
               <select
                 id="schedule-arrival"
                 className={SELECT_CLASS}
-                value={form.arrivalLocationId === "" ? "" : String(form.arrivalLocationId)}
+                value={
+                  form.arrivalLocationId === ""
+                    ? ""
+                    : String(form.arrivalLocationId)
+                }
                 onChange={(ev) => {
                   const v = ev.target.value;
-                  setForm((f) => ({ ...f, arrivalLocationId: v === "" ? "" : Number.parseInt(v, 10) }));
+                  setForm((f) => ({
+                    ...f,
+                    arrivalLocationId: v === "" ? "" : Number.parseInt(v, 10),
+                  }));
                 }}
               >
                 <option value="">¿A dónde vamos?</option>
@@ -416,19 +461,28 @@ export function ScheduleView() {
                 id="schedule-time"
                 type="time"
                 value={form.time}
-                onChange={(ev) => setForm((f) => ({ ...f, time: ev.target.value }))}
+                onChange={(ev) =>
+                  setForm((f) => ({ ...f, time: ev.target.value }))
+                }
                 className={SELECT_CLASS}
               />
             </div>
 
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-[var(--gopoli-primary,#1B5E20)]">Tipo de viaje *</legend>
+              <legend className="mb-2 text-sm font-semibold text-[var(--gopoli-primary,#1B5E20)]">
+                Tipo de viaje *
+              </legend>
               <label className="mb-2 flex cursor-pointer gap-3">
                 <input
                   type="radio"
                   name="schedule-trip-type"
                   checked={form.tripTypeId === TRIP_TYPE_PASSENGER_GROUP}
-                  onChange={() => setForm((f) => ({ ...f, tripTypeId: TRIP_TYPE_PASSENGER_GROUP }))}
+                  onChange={() =>
+                    setForm((f) => ({
+                      ...f,
+                      tripTypeId: TRIP_TYPE_PASSENGER_GROUP,
+                    }))
+                  }
                   className="mt-1 accent-[var(--gopoli-primary,#1B5E20)]"
                 />
                 <span className="font-medium">Grupo de viaje</span>
@@ -439,7 +493,12 @@ export function ScheduleView() {
                     type="radio"
                     name="schedule-trip-type"
                     checked={form.tripTypeId === TRIP_TYPE_DRIVER_GROUP}
-                    onChange={() => setForm((f) => ({ ...f, tripTypeId: TRIP_TYPE_DRIVER_GROUP }))}
+                    onChange={() =>
+                      setForm((f) => ({
+                        ...f,
+                        tripTypeId: TRIP_TYPE_DRIVER_GROUP,
+                      }))
+                    }
                     className="mt-1 accent-[var(--gopoli-primary,#1B5E20)]"
                   />
                   <span className="font-medium">Grupo conductor</span>
@@ -448,23 +507,37 @@ export function ScheduleView() {
             </fieldset>
 
             <div>
-              <p className="mb-2 text-sm font-semibold text-[var(--gopoli-primary,#1B5E20)]">Capacidad *</p>
+              <p className="mb-2 text-sm font-semibold text-[var(--gopoli-primary,#1B5E20)]">
+                Capacidad *
+              </p>
               <div className="flex items-center justify-center gap-6">
                 <button
                   type="button"
                   aria-label="Reducir capacidad"
                   disabled={form.capacity <= MIN_CAPACITY}
-                  onClick={() => setForm((f) => ({ ...f, capacity: Math.max(MIN_CAPACITY, f.capacity - 1) }))}
+                  onClick={() =>
+                    setForm((f) => ({
+                      ...f,
+                      capacity: Math.max(MIN_CAPACITY, f.capacity - 1),
+                    }))
+                  }
                   className="text-3xl text-[var(--gopoli-primary,#1B5E20)] disabled:opacity-40"
                 >
                   −
                 </button>
-                <span className="text-[28px] font-bold tabular-nums">{form.capacity}</span>
+                <span className="text-[28px] font-bold tabular-nums">
+                  {form.capacity}
+                </span>
                 <button
                   type="button"
                   aria-label="Aumentar capacidad"
                   disabled={form.capacity >= MAX_CAPACITY}
-                  onClick={() => setForm((f) => ({ ...f, capacity: Math.min(MAX_CAPACITY, f.capacity + 1) }))}
+                  onClick={() =>
+                    setForm((f) => ({
+                      ...f,
+                      capacity: Math.min(MAX_CAPACITY, f.capacity + 1),
+                    }))
+                  }
                   className="text-3xl text-[var(--gopoli-primary,#1B5E20)] disabled:opacity-40"
                 >
                   +
@@ -478,7 +551,9 @@ export function ScheduleView() {
               placeholder="Opcional…"
               value={form.description}
               maxLength={DESCRIPTION_MAX_LENGTH}
-              onChange={(ev) => setForm((f) => ({ ...f, description: ev.target.value }))}
+              onChange={(ev) =>
+                setForm((f) => ({ ...f, description: ev.target.value }))
+              }
               rows={2}
             />
 
@@ -486,7 +561,13 @@ export function ScheduleView() {
               <Button type="submit" fullWidth loading={saving}>
                 {editingId != null ? "Guardar cambios" : "Guardar ruta"}
               </Button>
-              <Button type="button" variant="outline" fullWidth disabled={saving} onClick={closeForm}>
+              <Button
+                type="button"
+                variant="outline"
+                fullWidth
+                disabled={saving}
+                onClick={closeForm}
+              >
                 Cancelar
               </Button>
             </div>
@@ -502,27 +583,41 @@ export function ScheduleView() {
       ) : (
         <ul className="flex flex-col gap-3">
           {routes.map((route) => {
-            const runsToday = parseWeekdays(route.weekdays).includes(todayIsoWeekday());
+            const runsToday = parseWeekdays(route.weekdays).includes(
+              todayIsoWeekday(),
+            );
             return (
               <li key={route.id}>
                 <Card>
                   <div className="flex flex-col gap-3">
                     <div>
                       <p className="text-base font-semibold text-[var(--gopoli-text,#212121)]">
-                        {route.departureLocationName ?? `Salida #${route.departureLocationId}`}
-                        <span className="mx-1.5 text-[var(--gopoli-text-muted,#757575)]">→</span>
-                        {route.arrivalLocationName ?? `Llegada #${route.arrivalLocationId}`}
+                        {route.departureLocationName ??
+                          `Salida #${route.departureLocationId}`}
+                        <span className="mx-1.5 text-[var(--gopoli-text-muted,#757575)]">
+                          →
+                        </span>
+                        {route.arrivalLocationName ??
+                          `Llegada #${route.arrivalLocationId}`}
                       </p>
                       <p className="mt-1 text-[13px] text-[var(--gopoli-text-muted,#757575)]">
-                        {weekdaysLabel(route.weekdays)} · {timeForInput(route.departureTime) || "—"} · {route.capacity} cupos
-                        {!runsToday ? <span className="ml-1 text-[#BF360C]">(hoy no está en tu calendario)</span> : null}
+                        {weekdaysLabel(route.weekdays)} ·{" "}
+                        {timeForInput(route.departureTime) || "—"} ·{" "}
+                        {route.capacity} cupos
+                        {!runsToday ? (
+                          <span className="ml-1 text-[#BF360C]">
+                            (hoy no está en tu calendario)
+                          </span>
+                        ) : null}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button
                         type="button"
                         size="sm"
-                        disabled={Boolean(blockedMessage) || publishingId != null}
+                        disabled={
+                          Boolean(blockedMessage) || publishingId != null
+                        }
                         loading={publishingId === route.id}
                         onClick={() => void onPublishToday(route)}
                       >

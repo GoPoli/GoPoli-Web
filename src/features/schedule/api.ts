@@ -1,5 +1,11 @@
 import { apiRequest } from "@/lib/api/client";
-import { asRecords, isRecord, toInt, toOptionalText, toText } from "@/lib/parse";
+import {
+  asRecords,
+  isRecord,
+  toInt,
+  toOptionalText,
+  toText,
+} from "@/lib/parse";
 import type { RecurringRoute, SaveRecurringRoutePayload } from "./types";
 
 function parseRoute(raw: unknown): RecurringRoute | null {
@@ -9,7 +15,13 @@ function parseRoute(raw: unknown): RecurringRoute | null {
   const departureLocationId = toInt(raw.departureLocationId);
   const arrivalLocationId = toInt(raw.arrivalLocationId);
   const capacity = toInt(raw.capacity);
-  if (id == null || userId == null || departureLocationId == null || arrivalLocationId == null || capacity == null) {
+  if (
+    id == null ||
+    userId == null ||
+    departureLocationId == null ||
+    arrivalLocationId == null ||
+    capacity == null
+  ) {
     return null;
   }
   return {
@@ -33,7 +45,10 @@ function requireRoute(raw: unknown): RecurringRoute {
   return route;
 }
 
-export async function fetchRecurringRoutes(userId: number, signal?: AbortSignal): Promise<RecurringRoute[]> {
+export async function fetchRecurringRoutes(
+  userId: number,
+  signal?: AbortSignal,
+): Promise<RecurringRoute[]> {
   const json = await apiRequest(`/users/${userId}/recurring-routes`, {
     signal,
     fallbackError: "Error al listar rutas",
@@ -43,7 +58,9 @@ export async function fetchRecurringRoutes(userId: number, signal?: AbortSignal)
     .filter((route): route is RecurringRoute => route != null);
 }
 
-export async function createRecurringRoute(payload: SaveRecurringRoutePayload): Promise<RecurringRoute> {
+export async function createRecurringRoute(
+  payload: SaveRecurringRoutePayload,
+): Promise<RecurringRoute> {
   const json = await apiRequest("/recurring-routes", {
     method: "POST",
     body: payload,
@@ -52,7 +69,10 @@ export async function createRecurringRoute(payload: SaveRecurringRoutePayload): 
   return requireRoute(json);
 }
 
-export async function updateRecurringRoute(routeId: number, payload: SaveRecurringRoutePayload): Promise<RecurringRoute> {
+export async function updateRecurringRoute(
+  routeId: number,
+  payload: SaveRecurringRoutePayload,
+): Promise<RecurringRoute> {
   const json = await apiRequest(`/recurring-routes/${routeId}`, {
     method: "PUT",
     body: payload,
